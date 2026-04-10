@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenedor Remedio</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Mantenedor Remedio</h2>
+        <a class="btn btn-primary" th:href="@{/crud/remedio/formulario}">Nuevo Remedio</a>
+    </div>
+
+    <table class="table table-bordered text-center">
+        <thead class="thead-dark">
+            <tr>
+                <th>NOMBRE CIENTIFICO</th>
+                <th>MARCA</th>
+                <th>GRAMOS</th>
+                <th>ANIO</th>
+                <th>TIPO</th>
+                <th>CONTROLADO</th>
+                <th>ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="remedio : ${remedios}" class="bg-light">
+                <td th:text="${remedio.nombreCientifico}"></td>
+                <td th:text="${remedio.marca}"></td>
+                <td th:text="${remedio.gramos}"></td>
+                <td th:text="${remedio.anio}"></td>
+                <td th:text="${remedio.tipo}"></td>
+                <td th:text="${remedio.controlado}"></td>
+                <td>
+                    <a class="btn btn-warning btn-sm" th:href="@{/crud/remedio/formulario/{id}(id=${remedio.id})}">Editar</a>
+                    <a class="btn btn-danger btn-sm" th:href="@{/crud/remedio/delete/{id}(id=${remedio.id})}">Borrar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

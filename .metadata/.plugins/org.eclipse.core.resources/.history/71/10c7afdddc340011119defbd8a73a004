@@ -1,0 +1,12 @@
+package com.example.demo.entity;
+
+public class RemedioEntity {
+    
+	private Long id;
+    private String nombreCientifico;
+    String marca;
+    Double gramos;
+    int anio;
+    char tipo;  
+    boolean controlado;
+}

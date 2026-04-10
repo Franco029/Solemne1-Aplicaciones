@@ -1,0 +1,13 @@
+COMANDOS BASE DE DATOS----
+psql -U postgres
+CREATE DATABASE remedio;
+\q
+
+COMANDOS GITHUB-----
+git init
+git add .
+git commit -m "Solemne 1 - Backend y Frontend"
+git branch -M main
+# Reemplaza con el link a tu repositorio
+git remote add origin https://github.com/TU_USUARIO/solemne1.git
+git push -u origin main

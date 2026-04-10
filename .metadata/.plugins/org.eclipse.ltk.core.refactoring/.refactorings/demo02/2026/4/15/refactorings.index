@@ -1,0 +1,6 @@
+1775823452176	Rename type 'PersonaEntity'
+1775823464760	Rename type 'RemediosEntity'
+1775823637217	Rename type 'PersonaRepository'
+1775824260131	Rename type 'IPersonaService'
+1775824404942	Rename type 'PersonaServiceImpl'
+1775824493907	Rename type 'PersonaController'

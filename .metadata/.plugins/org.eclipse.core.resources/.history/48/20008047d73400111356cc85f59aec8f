@@ -1,0 +1,20 @@
+package com.example.demo.interfaces;
+
+import java.util.List;
+import com.example.demo.entity.RemediosEntity;
+
+public interface IPersonaService {
+    
+
+    List<RemediosEntity> findAll();
+    
+
+    RemediosEntity findById(Long id);
+    
+
+    RemediosEntity save(RemediosEntity persona);
+    
+
+    void deleteById(Long id);
+    
+}

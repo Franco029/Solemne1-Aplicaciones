@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  postgres:
+    build: ./db
+    container_name: db_remedio
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./demo02
+    container_name: backend_demo02
+    ports:
+      - "6789:6789"
+    depends_on:
+      - postgres
+    environment:
+      # Sobreescribimos la URL para que se conecte al contenedor de postgres en vez de localhost
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/remedio
+
+  frontend:
+    build: ./demo03
+    container_name: frontend_demo03
+    ports:
+      - "9876:9876"
+    depends_on:
+      - backend

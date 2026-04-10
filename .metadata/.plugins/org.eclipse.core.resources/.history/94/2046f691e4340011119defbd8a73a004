@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Remedio</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 th:text="${remedio.id != null} ? 'Editar Remedio' : 'Nuevo Remedio'"></h2>
+    <hr>
+    
+    <form th:action="@{/crud/remedio/save}" th:object="${remedio}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label font-weight-bold">Nombre Cientifico:</label>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" th:field="*{nombreCientifico}" required />
+            </div>
+        </div>
+        
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label font-weight-bold">Marca:</label>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" th:field="*{marca}" required />
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label font-weight-bold">Gramos:</label>
+            <div class="col-sm-8">
+                <input type="number" step="0.01" class="form-control" th:field="*{gramos}" required />
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label font-weight-bold">Anio:</label>
+            <div class="col-sm-8">
+                <input type="number" class="form-control" th:field="*{anio}" required />
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label font-weight-bold">Tipo:</label>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" th:field="*{tipo}" maxlength="1" placeholder="M/B/G" required />
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label font-weight-bold">Controlado:</label>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" th:field="*{tipo}" maxlength="5" placeholder="True/False" required />
+            </div>
+        </div>
+        
+        <div class="form-group row mt-4">
+            <div class="col-sm-12">
+                <button type="submit" class="btn btn-primary mr-2">Guardar</button>
+                <a class="btn btn-secondary" th:href="@{/crud/remedio}">Cancelar</a>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+</html>

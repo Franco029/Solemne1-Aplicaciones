@@ -1,0 +1,66 @@
+package com.example.demo.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.demo.entity.RemedioEntity;
+import com.example.demo.interfaces.IRemedioService;
+
+@RestController
+@RequestMapping("/crud/remedio")
+// Opcional: Si tienes problemas de CORS (bloqueo por puertos distintos), descomenta la siguiente línea:
+// @CrossOrigin(origins = "http://localhost:7777")
+public class RemedioController{
+
+    @Autowired
+    private IRemedioService service;
+
+    // 1. GET: Listar todos
+    @GetMapping("/")
+    public List<RemedioEntity> listar() {
+        return service.findAll();
+    }
+
+    // 2. GET: Buscar por ID
+    @GetMapping("/")
+    public ResponseEntity<RemedioEntity> buscarPorId(@PathVariable Long id) {
+        RemedioEntity remedio = service.findById(id);
+        if (remedio != null) {
+            return new ResponseEntity<>(remedio, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    // 3. POST: Crear nuevo
+ // ESTO VA EN EL PROYECTO DEMO02 (BACKEND)
+    @PostMapping("/")
+    public ResponseEntity<RemedioEntity> crear(@RequestBody RemedioEntity remedio) { // <--- AGREGAR @RequestBody
+        System.out.println("Capa Rest recibió: " + remedio.getnombreCientifico()); // Para que lo veas en consola
+        RemedioEntity nuevoRemedio= service.save(remedio);
+        return new ResponseEntity<>(nuevoRemedio, HttpStatus.CREATED);
+    }
+
+    // 4. PUT: Actualizar existente
+    @PutMapping("/{id}")
+    public ResponseEntity<RemedioEntity> actualizar(@PathVariable Long id, @RequestBody RemedioEntity persona) {
+        RemedioEntity personaExistente = service.findById(id);
+        if (personaExistente != null) {
+            personaExistente.setNombre(persona.getNombre());
+            // Si tuvieras más campos (apellido, edad), los actualizas aquí
+            RemedioEntity personaActualizada = service.save(personaExistente);
+            return new ResponseEntity<>(personaActualizada, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    // 5. DELETE: Borrar
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        service.deleteById(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+}
