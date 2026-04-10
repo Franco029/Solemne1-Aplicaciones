@@ -15,8 +15,7 @@ SELECT * FROM remedio;
 COMANDOS GITHUB-----
 git init
 git add .
-git commit -m "Solemne 1 - Backend y Frontend"
+git commit -m "Subida solemne1 ap"
 git branch -M main
-# Reemplaza con el link a tu repositorio
-git remote add origin https://github.com/TU_USUARIO/solemne1.git
+git remote add origin https://github.com/Franco029/Solemne1-Aplicaciones.git
 git push -u origin main
